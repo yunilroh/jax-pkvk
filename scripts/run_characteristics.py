@@ -17,6 +17,7 @@ if __name__ == '__main__':
     os.makedirs('figs', exist_ok=True)
 
     rbd_thres = jnp.log10(50.0)
+    LOD = 20.0
     adm_amt = 1800000.
 
     sim2 = Simulator_wo_ART()
@@ -28,7 +29,7 @@ if __name__ == '__main__':
 
     pred_time = jnp.append(jnp.array((0.0,)), ctrl_schedule[0][:,1:].reshape(-1))
 
-    auc_indiv = jnp.log10(jax.scipy.integrate.trapezoid(10**sol_indiv[2], pred_time))
+    auc_indiv = jnp.log10(jax.scipy.integrate.trapezoid(jnp.maximum(10**sol_indiv[2], LOD), pred_time))
 
     peak_indiv_list = []
     rbd_indiv_list = []

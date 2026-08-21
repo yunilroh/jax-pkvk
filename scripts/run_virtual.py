@@ -14,7 +14,8 @@ from Simulator import Simulator_wo_ART
 from plotting import plot_kms_combine, plot_vir_trajs, plot_distributions
 
 
-log_detect_limit = jnp.log10(50.0)
+rbd_thres = jnp.log10(50.0)
+LOD = 20.0
 end_time = 1000.0
 
 output_dt = 0.1 #1.0
@@ -27,7 +28,7 @@ auc_ind = time_ind[output_time < jnp.min(jnp.array([end_time, 365.0])).item()]
 
 def compute_metrics_scan(time, viral_load):
 
-    valid_thing_indices = jnp.where(viral_load > log_detect_limit, jnp.arange(viral_load.shape[0]), viral_load.shape[0])
+    valid_thing_indices = jnp.where(viral_load > rbd_thres, jnp.arange(viral_load.shape[0]), viral_load.shape[0])
     padded_time = jnp.concatenate([time, jnp.array(end_time)[None]])
     padded_valid_time = padded_time[valid_thing_indices]
     rbd = jnp.min(padded_valid_time)
@@ -38,7 +39,7 @@ def compute_metrics_scan(time, viral_load):
 
     recon = 10**viral_load[auc_ind]
     recon = jnp.where(jnp.isnan(recon),0,recon)
-    auc = jax.scipy.integrate.trapezoid(recon, time[auc_ind])
+    auc = jax.scipy.integrate.trapezoid(jnp.maximum(recon, LOD), time[auc_ind])
 
     return time, jnp.stack([rbd, peak, auc])
 
@@ -167,7 +168,7 @@ def main():
     palette['Sensitive'] = palette_s
     palette['Resistant'] = palette_r
 
-    plot_vir_trajs(v_stats, log_detect_limit, output_time, palette, xlim=[-10., 1000.], ylim=[-8., 8.], save_name='Fig_5A')
+    plot_vir_trajs(v_stats, rbd_thres, output_time, palette, xlim=[-10., 1000.], ylim=[-8., 8.], save_name='Fig_5A')
 
     plot_distributions(df_all.loc[df_all['Group']=='Sensitive'], ['Rebound', 'log10AUC'],
                     palette=palette_s, hue='Schedule', hue_order=['Opt', 'Ctrl'], save_name='Fig_5B_1')
@@ -181,6 +182,7 @@ def main():
 
     plot_kms_combine(df_sr, groups=group_sr, palettes=palette_sr, save_name='Fig_5C')
 
+    df_all.to_csv('df_sim.csv', index=False)
 
 
 if __name__ == '__main__':

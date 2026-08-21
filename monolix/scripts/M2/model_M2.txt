@@ -1,0 +1,69 @@
+DESCRIPTION:
+Integrated within-host HIV-1 viral dynamics with dual bNAb PK/PD.
+
+PD structure M2: Loewe / dose-additive occupancy with a shared maximal effect
+    A(t) = Amax * (C1/K1 + C2/K2) / (1 + C1/K1 + C2/K2)
+PD parameters: K1, K2, Amax
+
+
+[LONGITUDINAL]
+input = {k21,k12, c1,V1,k34,k43, c2,V2, K1,K2,Amax, log10V0,log10beta,log10p,ep,se,f,a,ep2}
+se={use=regressor}
+
+PK:
+depot(target=Ad,adm=1)
+depot(target=Ad2,adm=2)
+
+EQUATION:
+
+dT=0.01
+dI=1
+c=10
+dL=0.004
+
+Ad_0=0
+Ac_0=0
+ddt_Ac =  k12*Ad - k21*Ac
+ddt_Ad = -k12*Ad+k21*Ac-c1*Ad
+
+Ad2_0=0
+Ac2_0=0
+ddt_Ac2 =  k34*Ad2 - k43*Ac2
+ddt_Ad2 = -k34*Ad2+k43*Ac2-c2*Ad2
+
+CcA = Ad/V1
+CcB = Ad2/V2
+
+T_0=1
+I_0=0
+L_0=0
+V_0=10^(log10V0)
+beta=10^(-log10beta)
+p=10^(log10p)
+
+u = CcA/K1 + CcB/K2
+A = Amax*u/(1+u)
+
+if t<=se
+Tt = dT*(1-T)-beta*V*T
+It  = (1-f)*beta*V*T-dI*I+a*L
+Lt  = f*beta*V*T+(-a-dL)*L
+Vt = p*I-(c+A)*V
+else
+Tt = dT*(1-T)-(1-ep)*beta*V*T
+It  = (1-ep)*(1-f)*beta*V*T-dI*I+a*L
+Lt  = (1-ep)*f*beta*V*T+(-a-dL)*L
+Vt = (1-ep2)*p*I-(c+A)*V
+end
+
+ddt_T = Tt
+ddt_I  = It
+ddt_L  = Lt
+ddt_V =Vt
+
+CcA2=log10(CcA)
+CcB2=log10(CcB)
+Va=log10(max(V,20))
+
+OUTPUT:
+output = {CcA2,CcB2,Va}

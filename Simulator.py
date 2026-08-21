@@ -1,6 +1,7 @@
 import functools
 import numpy as np
 import matplotlib.pyplot as plt
+import matplotlib.colors as mcolors
 import pandas as pd
 import seaborn as sns
 
@@ -13,6 +14,8 @@ from jax.experimental.ode import odeint as jodeint
 plt.rc('font', family='Helvetica', size= 15)
 plt.rcParams.update({"text.latex.preamble": r'\usepackage{sfmath}'})
 
+SENSITIVE = [9241, 9242, 9243, 9244, 9246, 9247, 9252]
+RESISTANT = [9245, 9248, 9249, 9250, 9251, 9253]
 
 
 class Simulator:
@@ -199,10 +202,11 @@ class Simulator:
         if save_name is None:
             dpi = 100
         else:
-            dpi = 300
+            dpi = 600
 
         trt_tw_id = set(['9245', '9249', '9253'])
         trt_num = ['02', '03']
+        aucs = []
 
         fig = plt.figure(figsize=(19,13.5), dpi=dpi)
         for ii, id in enumerate(self.ids):
@@ -229,6 +233,13 @@ class Simulator:
             ax.plot(pred_i['time'], 2.0*pred_i['y2'][ii,:], linewidth=2, color='blue')
             ax.plot(pred_i['time'], pred_i['y3'][ii,:], linewidth=2, color='black')
 
+            auc_obs = jnp.log10(jax.scipy.integrate.trapezoid(obs_i['y3']['value'], obs_i['y3']['time']))
+            auc_pred = jnp.log10(jax.scipy.integrate.trapezoid(pred_i['y3'][ii,:], pred_i['time']))
+            delta_auc = auc_obs - auc_pred
+            print(f"Patient #{id}\t"
+                  f"auc obs: {auc_obs:.3f} | auc pred: {auc_pred:.3f} | delta: {delta_auc:.3f}")
+            aucs.append([id, auc_obs, auc_pred, delta_auc])
+
             ax.annotate('{}'.format(id), xy=(190.0, 5.5))
 
             ax2 = ax.twinx()
@@ -244,6 +255,9 @@ class Simulator:
             if ii in [10, 11, 12]:
                 ax.set_xlabel('Days of ATI')
 
+        df = pd.DataFrame(aucs, columns=['patient', 'obs', 'pred', 'delta'])
+        df['group'] = np.where(df['patient'].isin(SENSITIVE), 'Sensitive', 'Resistant')
+        df.to_csv('auc.csv', index=False)
 
         ax = fig.add_subplot(5,3,2+ii)
         ax.scatter([], [], color='red', label='3BNC117')
@@ -259,16 +273,8 @@ class Simulator:
         if save_name is None:
             plt.show()
         else:
-            plt.savefig('figs/{}.pdf'.format(save_name), bbox_inches='tight')
+            plt.savefig('figs/{}.png'.format(save_name), bbox_inches='tight')
             plt.close()
-
-
-
-
-    
-
-    
-
 
 
 
@@ -369,6 +375,10 @@ class Simulator_wo_ART:
 
         par_virtual_sen = self.par_pop[0]*jnp.exp(samples_sen)
         par_virtual_res = self.par_pop[1]*jnp.exp(samples_res)
+
+        NORMAL_IDX = jnp.array([11, 12]) # log10beta, log10p
+        par_virtual_sen = par_virtual_sen.at[:, NORMAL_IDX].set(self.par_pop[0][NORMAL_IDX] + samples_sen[:, NORMAL_IDX]) 
+        par_virtual_res = par_virtual_res.at[:, NORMAL_IDX].set(self.par_pop[1][NORMAL_IDX] + samples_res[:, NORMAL_IDX]) 
 
         return par_virtual_sen, par_virtual_res
     
@@ -704,12 +714,13 @@ class Simulator_wo_ART:
 
 
     
-    def plot_heatmap(self, data, xlabel, ylabel, xtitle, ytitle, title, palette="coolwarm", vmin=-85, vmax=85, save_name=None):
+    def plot_heatmap(self, data, xlabel, ylabel, xtitle, ytitle, title, 
+                     palette="viridis", vmin=None, vmax=None, save_name=None):
     
         if save_name is None:
             dpi = 100
         else:
-            dpi = 300
+            dpi = 600
     
         df = pd.DataFrame(data=data, index=ylabel, columns=xlabel)
         # col => x
@@ -721,7 +732,16 @@ class Simulator_wo_ART:
         #sns.color_palette("ch:s=-.2,r=.6", as_cmap=True)
         #sns.color_palette("vlag", as_cmap=True)
         #vmin=-20, vmax=85
-        ax = sns.heatmap(data=df[::-1], cmap=sns.color_palette(palette, as_cmap=True),
+        # ax = sns.heatmap(data=df[::-1], cmap=sns.color_palette(palette, as_cmap=True),
+        #                  linewidths=0.4, linecolor='black',
+        #                  xticklabels=xlabel,
+        #                  yticklabels=ylabel[::-1],
+        #                  vmin=vmin, vmax=vmax,
+        #                  annot=True, fmt=".1f")
+        
+        cmap = palette if isinstance(palette, mcolors.Colormap) else plt.get_cmap(palette)
+
+        ax = sns.heatmap(data=df[::-1], cmap=cmap,
                          linewidths=0.4, linecolor='black',
                          xticklabels=xlabel,
                          yticklabels=ylabel[::-1],

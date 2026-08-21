@@ -1,0 +1,13 @@
+parameter,statistics,p-value,test
+k21,0.955873,0.995638,Shapiro-Wilk
+k12,0.947247,0.663722,Shapiro-Wilk
+c1,0.95229,0.911006,Shapiro-Wilk
+V1,0.946885,0.884202,Shapiro-Wilk
+k34,0.934354,0.619662,Shapiro-Wilk
+k43,0.958185,0.947438,Shapiro-Wilk
+c2,0.932831,0.574868,Shapiro-Wilk
+V2,0.931549,0.592705,Shapiro-Wilk
+k1,0.120636,0.0293675,Kolmogorov-Smirnov
+k2,0.330398,1.9762e-13,Kolmogorov-Smirnov
+log10beta,0.928722,0.392316,Shapiro-Wilk
+log10p,0.959474,0.998434,Shapiro-Wilk

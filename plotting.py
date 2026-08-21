@@ -83,7 +83,7 @@ def plot_bts(df, labels, props, sigma=0.1, loc_anno='outside', save_name=None):
     if save_name is None:
         dpi = 100
     else:
-        dpi = 300
+        dpi = 600
 
 
     fig = plt.figure(figsize=(18,4.8), dpi=dpi)
@@ -121,7 +121,7 @@ def plot_indiv_distributions(ids, rbd_indiv, auc_indiv, save_name=None):
     if save_name is None:
         dpi = 100
     else:
-        dpi = 300
+        dpi = 600
 
     fig = plt.figure(dpi=dpi)
     ax = fig.add_subplot(1, 1, 1)
@@ -177,7 +177,7 @@ def plot_km(df, palette, save_name=None):
     if save_name is None:
         dpi = 100
     else:
-        dpi = 300
+        dpi = 600
 
 
     fig = plt.figure(dpi=dpi)
@@ -218,7 +218,7 @@ def plot_kms_combine(dfs, groups, palettes, save_name=None, plotdim=12):
     if save_name is None:
         dpi = 100
     else:
-        dpi = 300
+        dpi = 600
 
     if plotdim==21:
         fig = plt.figure(figsize=(6.4,9.6), dpi=dpi)
@@ -258,7 +258,7 @@ def plot_kms_combine(dfs, groups, palettes, save_name=None, plotdim=12):
         kmf_s.plot_survival_function(ax=ax, color=palette['Ctrl'])
         kmf_r.plot_survival_function(ax=ax, color=palette['Opt'])
 
-        ax.annotate('pval = {:.3e}'.format(pval), xy=(650,0.6), fontsize=15)
+        # ax.annotate('pval = {:.3e}'.format(pval), xy=(650,0.6), fontsize=15)
  
         ax.set_title(group)
         ax.set_xlim([-10.0, 1000.0])
@@ -303,7 +303,7 @@ def plot_vir_trajs(v_stats, rbd_thres, output_time, palette, xlim=[-10., 1000.],
     if save_name is None:
         dpi = 100
     else:
-        dpi = 300
+        dpi = 600
 
 
     if plotdim==21:
@@ -386,7 +386,7 @@ def plot_distributions(df, labels, palette, hue, hue_order, save_name=None):
     if save_name is None:
         dpi = 100
     else:
-        dpi = 300
+        dpi = 600
 
 
     # Start with a square Figure.
@@ -407,17 +407,17 @@ def plot_distributions(df, labels, palette, hue, hue_order, save_name=None):
     ax_22.tick_params(axis="y", labelleft=False)
 
     # Plot
-    sns.kdeplot(data=df, x=labels[0], y=labels[1],
+    sns.kdeplot(data=df, x=labels[0], y=labels[1], clip=((0, None), (None, None)),
                 hue=hue, hue_order=hue_order, fill=True, ax=ax_21, alpha=0.7, palette=palette)
-    sns.kdeplot(data=df, x=labels[0], y=labels[1],
+    sns.kdeplot(data=df, x=labels[0], y=labels[1], clip=((0, None), (None, None)),
                 hue=hue, hue_order=hue_order, fill=False, ax=ax_21, alpha=0.7, palette=palette, levels=1)
     ax_21.plot(med_x_0, med_y_0, '*', color=palette[hue_order[0]], markersize=15)
     ax_21.plot(med_x_1, med_y_1, '*', color=palette[hue_order[1]], markersize=15)
-    ax_21.annotate('({:.1f}, {:.1f})'.format(med_x_0, med_y_0), xy=(1.15*med_x_0, 0.9*med_y_0), fontsize=15, color=palette[hue_order[0]])
-    ax_21.annotate('({:.1f}, {:.1f})'.format(med_x_1, med_y_1), xy=(1.05*med_x_1, 1.07*med_y_1), fontsize=15, color=palette[hue_order[1]])
+    ax_21.annotate('({:.1f}, {:.1f})'.format(med_x_0, med_y_0), xy=(1.1*med_x_0, 0.98*med_y_0), fontsize=15, color=palette[hue_order[0]])
+    ax_21.annotate('({:.1f}, {:.1f})'.format(med_x_1, med_y_1), xy=(1.1*med_x_1, 1.01*med_y_1), fontsize=15, color=palette[hue_order[1]])
     ax_21.grid('on')
 
-    sns.kdeplot(data=df, x=labels[0], hue=hue, alpha=0.3, fill=True, ax=ax_11, palette=palette, legend=False)#, line_kws={'edgecolor':None})
+    sns.kdeplot(data=df, x=labels[0], clip=(0,None), hue=hue, alpha=0.3, fill=True, ax=ax_11, palette=palette, legend=False)#, line_kws={'edgecolor':None})
     ylim = ax_11.get_ylim()
     ax_11.plot([med_x_0, med_x_0], ylim, '--', color=palette[hue_order[0]])
     ax_11.plot([med_x_1, med_x_1], ylim, '--', color=palette[hue_order[1]])
@@ -430,13 +430,16 @@ def plot_distributions(df, labels, palette, hue, hue_order, save_name=None):
     xlim = ax_22.get_xlim()
     ax_22.plot(xlim, [med_y_0, med_y_0], '--', color=palette[hue_order[0]])
     ax_22.plot(xlim, [med_y_1, med_y_1], '--', color=palette[hue_order[1]])
-    ax_22.annotate('{:.1f}'.format(med_y_0), xy=(0.7*xlim[1], 0.88*med_y_0), fontsize=15, color=palette[hue_order[0]])
-    ax_22.annotate('{:.1f}'.format(med_y_1), xy=(0.7*xlim[1], 1.05*med_y_1), fontsize=15, color=palette[hue_order[1]])
+    ax_22.annotate('{:.1f}'.format(med_y_0), xy=(0.7*xlim[1], 0.95*med_y_0), fontsize=15, color=palette[hue_order[0]])
+    ax_22.annotate('{:.1f}'.format(med_y_1), xy=(0.7*xlim[1], 1.01*med_y_1), fontsize=15, color=palette[hue_order[1]])
     ax_22.set_xlim(xlim)
     ax_22.spines[['right', 'top']].set_visible(False)
 
-    ax_11.set_yticks(np.array([0., 0.001]), labels=['0.000', '0.001'])
-    ax_22.set_xticks(np.array([0., 0.2]), labels=['0.0', '0.2'])
+    ax_11.set_yticks(np.array([0., 0.004]), labels=['0.000', '0.004'])
+    ax_22.set_xticks(np.array([0., 1.0]), labels=['0.0', '1.0'])
+
+    ax_21.set_xlim(0.,760.)
+    ax_21.set_ylim(2.8,8.6)
 
     if save_name is None:
         

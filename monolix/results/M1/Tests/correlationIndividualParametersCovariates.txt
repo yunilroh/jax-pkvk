@@ -1,0 +1,3 @@
+parameter,covariate,statistics,p-value,test
+k1,beta_k1_category_1,-4.79521,0.000557622,t-Test
+k2,beta_k2_category_1,-328.433,<2.2e-16,t-Test

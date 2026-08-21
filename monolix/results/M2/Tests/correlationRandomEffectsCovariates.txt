@@ -1,0 +1,12 @@
+eta,covariate,statistics,p-value,test
+eta_k21,category,0.0921075,0.767178,Anova
+eta_k12,category,0.36928,0.555735,Anova
+eta_c1,category,0.232923,0.638826,Anova
+eta_V1,category,0.617726,0.448493,Anova
+eta_k34,category,0.00155517,0.96925,Anova
+eta_k43,category,0.586168,0.460017,Anova
+eta_c2,category,0.704462,0.419156,Anova
+eta_V2,category,6.19944,0.0300425,Anova
+eta_Amax,category,0.719136,0.414499,Anova
+eta_log10beta,category,3.48295,0.0888714,Anova
+eta_log10p,category,0.00059865,0.980918,Anova

@@ -1,0 +1,186 @@
+********************************************************************************
+*                         M2.mlxtran                                           *
+*                         August 01, 2026 at 19:01:10                          *
+*                         Monolix version : 2024R1                             *
+********************************************************************************
+
+
+ESTIMATION OF THE POPULATION PARAMETERS ________________________________________
+
+Fixed Effects ----------------------------     se_sa    rse(%)   P2.5_sa  P97.5_sa
+k21_pop            :                 0.072
+k12_pop            :                  0.12
+c1_pop             :                  0.21
+V1_pop             :              2.05e+03
+k34_pop            :                 0.065
+k43_pop            :                 0.093
+c2_pop             :                 0.065
+V2_pop             :              1.49e+03
+K1_pop             :                   278       nan         0       nan       nan
+beta_K1_category_1 :               0.00503     0.626  1.24e+04     -1.22      1.23
+K2_pop             :                   109      14.6      13.4      84.5       142
+beta_K2_category_1 :                  80.8       nan         0       nan       nan
+Amax_pop           :                  34.6      73.7       213      4.94       243
+log10V0_pop        :                    -1
+log10beta_pop      :                  6.74       nan         0       nan       nan
+log10p_pop         :                  8.25    0.0619     0.751      8.13      8.37
+ep_pop             :                   0.9
+f_pop              :                   0.2
+a_pop              :                  0.04
+ep2_pop            :                  0.95
+
+Standard Deviation of the Random Effects -
+omega_k21          :                 0.188       nan         0       nan       nan
+omega_k12          :                 0.499     0.182      36.5     0.259     0.963
+omega_c1           :                0.0501     0.405       808   0.00283     0.888
+omega_V1           :                  0.14     0.816       582   0.00977      2.01
+omega_k34          :                 0.289       nan         0       nan       nan
+omega_k43          :                0.0811     0.125       154    0.0149     0.442
+omega_c2           :                 0.205    0.0944      46.1    0.0922     0.454
+omega_V2           :                 0.183     0.708       387    0.0169      1.99
+omega_Amax         :                 0.316      0.96       304    0.0345      2.89
+omega_log10beta    :                0.0229       nan         0       nan       nan
+omega_log10p       :                0.0663     0.184       278   0.00774     0.568
+
+Error Model Parameters -------------------
+a3                 :                   0.5     0.244      48.9     0.217      1.15
+b3                 :                 0.141    0.0865      61.2    0.0526      0.38
+a1                 :                0.0528    0.0193      36.6    0.0273     0.102
+b1                 :                 0.172    0.0129       7.5     0.149       0.2
+a2                 :              0.000687    0.0851  1.24e+04  9.28e-06    0.0509
+b2                 :                0.0921    0.0478      51.9    0.0384     0.221
+
+Elapsed time (seconds):  1.5e+02
+Exploratory phase iterations:      159 (Autostop)
+Smoothing phase iterations:        297 (Autostop)
+
+ _______________________________________________________________________________
+
+
+
+ESTIMATION OF THE INDIVIDUAL PARAMETERS ________________________________________
+
+
+Estimation of the individual parameters by Conditional Distribution ------------
+                      min            Q1        median            Q3           max  shrinkage(%)
+k21       :        0.0563        0.0655        0.0703        0.0764        0.0945          27.7
+k12       :         0.086          0.11         0.133         0.187         0.363          23.1
+c1        :         0.206         0.208          0.21         0.212         0.213          77.1
+V1        :      1.95e+03      2.03e+03      2.14e+03      2.21e+03      2.28e+03          62.3
+k34       :        0.0569        0.0587         0.063        0.0774        0.0949          43.2
+k43       :        0.0895        0.0906        0.0927        0.0948         0.098          62.8
+c2        :         0.042        0.0571        0.0617        0.0677        0.0829          16.5
+V2        :      1.41e+03      1.48e+03      1.61e+03      1.71e+03      1.92e+03          51.6
+K1        :           278           278           278           279           279           nan
+K2        :           109           109           109      1.37e+37      1.37e+37           nan
+Amax      :          24.1          25.7          31.4          40.3          45.5          24.8
+log10V0   :            -1            -1            -1            -1            -1           nan
+log10beta :          6.73          6.74          6.74          6.74          6.75          73.5
+log10p    :          8.14          8.21          8.24          8.26           8.3          37.4
+ep        :           0.9           0.9           0.9           0.9           0.9           nan
+f         :           0.2           0.2           0.2           0.2           0.2           nan
+a         :          0.04          0.04          0.04          0.04          0.04           nan
+ep2       :          0.95          0.95          0.95          0.95          0.95           nan
+
+Elapsed time (seconds):      7.6
+Iterations:      119 (Autostop)
+
+ -------------------------------------------------------------------------------
+
+
+Estimation of the individual parameters by Conditional Mode --------------------
+                      min            Q1        median            Q3           max  shrinkage(%)
+k21       :        0.0607        0.0658        0.0694        0.0758        0.0915          36.9
+k12       :        0.0792         0.104         0.123         0.177         0.337          19.2
+c1        :         0.205         0.208          0.21         0.212         0.213            76
+V1        :      1.95e+03      2.01e+03      2.13e+03      2.18e+03      2.25e+03          64.9
+k34       :        0.0557        0.0569        0.0617        0.0748        0.0907          44.1
+k43       :        0.0901        0.0909        0.0921        0.0938        0.0975          68.5
+c2        :        0.0419        0.0555        0.0614        0.0676        0.0823          16.1
+V2        :      1.39e+03      1.47e+03      1.59e+03       1.7e+03      1.91e+03          50.4
+K1        :           278           278           278           279           279           nan
+K2        :           109           109           109      1.37e+37      1.37e+37           nan
+Amax      :            24          25.5          31.4          38.8          45.5          30.7
+log10V0   :            -1            -1            -1            -1            -1           nan
+log10beta :          6.73          6.73          6.74          6.74          6.75          74.4
+log10p    :          8.14          8.21          8.24          8.26           8.3            39
+ep        :           0.9           0.9           0.9           0.9           0.9           nan
+f         :           0.2           0.2           0.2           0.2           0.2           nan
+a         :          0.04          0.04          0.04          0.04          0.04           nan
+ep2       :          0.95          0.95          0.95          0.95          0.95           nan
+
+Elapsed time (seconds):     0.71
+
+ -------------------------------------------------------------------------------
+
+ _______________________________________________________________________________
+
+
+
+ESTIMATION OF THE FISHER INFORMATION MATRIX ____________________________________
+
+
+Estimation of the Fisher information matrix by Stochastic Approximation --------
+
+Correlation Matrix :
+            K1_pop       nan
+beta_K1_category_1       nan         1
+            K2_pop       nan    0.7755         1
+beta_K2_category_1       nan       nan       nan       nan
+          Amax_pop       nan   0.97103   0.73767       nan         1
+     log10beta_pop       nan       nan       nan       nan       nan       nan
+        log10p_pop       nan  -0.77948   -0.6828       nan  -0.68058       nan         1
+         omega_k21       nan       nan       nan       nan       nan       nan       nan       nan
+         omega_k12       nan  -0.42469  -0.25955       nan  -0.41678       nan   0.38965       nan         1
+          omega_c1       nan    0.9684   0.76933       nan   0.94252       nan  -0.77318       nan  -0.44976         1
+          omega_V1       nan  -0.97094  -0.80534       nan  -0.93934       nan   0.77661       nan   0.38176  -0.97745         1
+         omega_k34       nan       nan       nan       nan       nan       nan       nan       nan       nan       nan       nan       nan
+         omega_k43       nan   0.73871   0.55877       nan   0.71388       nan  -0.57355       nan  -0.30071    0.5881  -0.64421       nan         1
+          omega_c2       nan    0.7094   0.55252       nan   0.72518       nan  -0.50189       nan  -0.26408   0.72583   -0.7308       nan   0.39045         1
+          omega_V2       nan  -0.97043  -0.75919       nan   -0.9395       nan   0.77793       nan   0.43422  -0.98481    0.9688       nan  -0.61636  -0.71603         1
+        omega_Amax       nan   0.98411   0.76395       nan   0.98508       nan  -0.75965       nan  -0.44004   0.95917  -0.95486       nan    0.7236   0.72139  -0.95842         1
+   omega_log10beta       nan       nan       nan       nan       nan       nan       nan       nan       nan       nan       nan       nan       nan       nan       nan       nan       nan
+      omega_log10p       nan  -0.98346  -0.76051       nan  -0.96735       nan   0.80702       nan   0.44701  -0.96239   0.96172       nan  -0.72436  -0.70942   0.96152  -0.98345       nan         1
+                a3       nan   0.54406   0.49831       nan   0.50647       nan   -0.4887       nan  -0.17158   0.57428  -0.60164       nan   0.29612   0.41995  -0.57128   0.51888       nan  -0.54278         1
+                b3       nan  -0.25696  -0.26962       nan   -0.2129       nan   0.30026       nan  0.051937  -0.28959   0.31656       nan -0.094085  -0.20341   0.28882  -0.23189       nan   0.25837  -0.89695         1
+                a1       nan  -0.78674  -0.62018       nan  -0.76635       nan   0.60875       nan   0.31585  -0.78966   0.78542       nan  -0.51217  -0.58561   0.78792  -0.77491       nan   0.77518  -0.45786   0.22678         1
+                b1       nan   0.22395   0.18789       nan   0.21793       nan  -0.17332       nan -0.068889   0.22979   -0.2283       nan    0.1312   0.17313  -0.22999   0.21999       nan  -0.21875   0.13488 -0.067709  -0.41012         1
+                a2       nan  -0.97828  -0.75098       nan  -0.95436       nan   0.76465       nan   0.43263  -0.98024   0.96799       nan  -0.65524  -0.71871   0.98201  -0.96768       nan   0.96819  -0.55085   0.26381   0.79457  -0.23185         1
+                b2       nan   0.97349   0.75168       nan   0.94845       nan  -0.76516       nan  -0.43034   0.97897  -0.96622       nan   0.64117   0.71536  -0.98054    0.9627       nan   -0.9638   0.55506  -0.26988  -0.79138    0.2309  -0.99389         1
+
+WARNING : Impossible to compute the eigen values of the correlation matrix.
+
+Elapsed time (seconds):       30
+Iterations:      200 (Stopped at the maximum number of iterations/Fisher matrix was not correctly estimated)
+
+ -------------------------------------------------------------------------------
+
+ _______________________________________________________________________________
+
+
+
+ESTIMATION OF THE LOG-LIKELIHOOD _______________________________________________
+
+                                                            (is)
+-2 x log-likelihood                       (OFV) :         699.52
+Akaike Information Criteria               (AIC) :         747.52
+Corrected Bayesian Information Criteria  (BICc) :         811.69
+Bayesian Information Criteria             (BIC) :         761.08
+
+Elapsed time                          (seconds) :           4.44
+CPU time                              (seconds) :           4.00
+MonteCarlo size (is):    10000 (Fixed number of iterations)
+
+
+[Importance Sampling] Standard error        : 1.118
+                      Sampling distribution : T-distribution with 5 degrees of freedom
+
+ _______________________________________________________________________________
+
+DATASET INFORMATION
+Number of individuals: 13
+Number of observations (obsid 1): 169
+Number of observations (obsid 2): 188
+Number of observations (obsid 3): 281
+Number of doses: 72
+

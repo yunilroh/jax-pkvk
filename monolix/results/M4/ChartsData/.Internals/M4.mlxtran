@@ -1,0 +1,129 @@
+<DATAFILE>
+
+[FILEINFO]
+file={path='../../../../sensitive_reservoir_vk_without9154_with9245&9251&4log2.csv'}
+delimiter = comma
+header={id, time, _3BNC, administrationID, administration, observationID, administration2, ART_regressor_, censoring, category, log_observe}
+
+[CONTENT]
+id = {use=identifier}
+time = {use=time}
+administrationID = {use=administration}
+observationID = {use=observationtype}
+administration2 = {use=amount}
+ART_regressor_ = {use=regressor}
+censoring = {use=censored}
+category = {use=covariate, type=categorical}
+log_observe = {use=observation, yname={'1', '2', '3'}, type={continuous, continuous, continuous}}
+
+<MODEL>
+
+[COVARIATE]
+input = category
+
+category = {type=categorical, categories={'0', '1'}}
+
+[INDIVIDUAL]
+input = {V1_pop, omega_V1, V2_pop, omega_V2, c1_pop, omega_c1, c2_pop, omega_c2, k12_pop, omega_k12, k21_pop, omega_k21, k34_pop, omega_k34, k43_pop, omega_k43, log10V0_pop, log10beta_pop, log10p_pop, ep_pop, a_pop, f_pop, ep2_pop, K1_pop, K2_pop, Amax_pop, h1_pop, h2_pop, beta_K1_category_1, beta_K2_category_1, omega_Amax, category, omega_log10p, omega_log10beta}
+
+category = {type=categorical, categories={'0', '1'}}
+
+DEFINITION:
+V1 = {distribution=logNormal, typical=V1_pop, sd=omega_V1}
+V2 = {distribution=logNormal, typical=V2_pop, sd=omega_V2}
+c1 = {distribution=logNormal, typical=c1_pop, sd=omega_c1}
+c2 = {distribution=logNormal, typical=c2_pop, sd=omega_c2}
+k12 = {distribution=logNormal, typical=k12_pop, sd=omega_k12}
+k21 = {distribution=logNormal, typical=k21_pop, sd=omega_k21}
+k34 = {distribution=logNormal, typical=k34_pop, sd=omega_k34}
+k43 = {distribution=logNormal, typical=k43_pop, sd=omega_k43}
+log10V0 = {distribution=normal, typical=log10V0_pop, no-variability}
+log10beta = {distribution=normal, typical=log10beta_pop, sd=omega_log10beta}
+log10p = {distribution=normal, typical=log10p_pop, sd=omega_log10p}
+ep = {distribution=logitNormal, typical=ep_pop, no-variability}
+a = {distribution=logNormal, typical=a_pop, no-variability}
+f = {distribution=logNormal, typical=f_pop, no-variability}
+ep2 = {distribution=logitNormal, max=2, typical=ep2_pop, no-variability}
+K1 = {distribution=logNormal, typical=K1_pop, covariate=category, coefficient={0, beta_K1_category_1}, no-variability}
+K2 = {distribution=logNormal, typical=K2_pop, covariate=category, coefficient={0, beta_K2_category_1}, no-variability}
+Amax = {distribution=logNormal, typical=Amax_pop, sd=omega_Amax}
+h1 = {distribution=logNormal, typical=h1_pop, no-variability}
+h2 = {distribution=logNormal, typical=h2_pop, no-variability}
+
+[LONGITUDINAL]
+input = {a3, b3, a1, b1, a2, b2}
+
+file = '../../../model_M4.txt'
+
+DEFINITION:
+y3 = {distribution=normal, prediction=Va, errorModel=combined1(a3, b3)}
+y1 = {distribution=normal, prediction=CcA2, errorModel=combined1(a1, b1)}
+y2 = {distribution=normal, prediction=CcB2, errorModel=combined1(a2, b2)}
+
+<FIT>
+data = {'1', '2', '3'}
+model = {y1, y2, y3}
+
+<PARAMETER>
+Amax_pop = {value=50, method=MLE}
+K1_pop = {value=231, method=MLE}
+K2_pop = {value=177, method=MLE}
+V1_pop = {value=2052.05, method=FIXED}
+V2_pop = {value=1486.1, method=FIXED}
+a1 = {value=0.0578323209420654, method=MLE}
+a2 = {value=0.0007019961498922, method=MLE}
+a3 = {value=0.0085322204892716, method=MLE}
+a_pop = {value=0.04, method=FIXED}
+b1 = {value=0.169726440616896, method=MLE}
+b2 = {value=0.0925569913907962, method=MLE}
+b3 = {value=0.290441894826405, method=MLE}
+beta_K1_category_1 = {value=0, method=MLE}
+beta_K2_category_1 = {value=5.21, method=MLE}
+c1_ = {value=1, method=FIXED}
+c1_pop = {value=0.21, method=FIXED}
+c2_ = {value=1, method=FIXED}
+c2_pop = {value=0.065, method=FIXED}
+c3 = {value=1, method=FIXED}
+ep2_pop = {value=0.95, method=FIXED}
+ep_pop = {value=0.9, method=FIXED}
+f_pop = {value=0.2, method=FIXED}
+h1_pop = {value=1, method=MLE}
+h2_pop = {value=1, method=MLE}
+k12_pop = {value=0.12, method=FIXED}
+k21_pop = {value=0.072, method=FIXED}
+k34_pop = {value=0.065, method=FIXED}
+k43_pop = {value=0.09295771, method=FIXED}
+log10V0_pop = {value=-1, method=FIXED}
+log10beta_pop = {value=6.74054933406061, method=MLE}
+log10p_pop = {value=8.355081351116389, method=MLE}
+omega_Amax = {value=0.1, method=MLE}
+omega_V1 = {value=0.0306122683288001, method=MLE}
+omega_V2 = {value=0.187443992327239, method=MLE}
+omega_c1 = {value=0.12922142977535, method=MLE}
+omega_c2 = {value=0.162692354046348, method=MLE}
+omega_k12 = {value=0.483708531316944, method=MLE}
+omega_k21 = {value=0.1272716969278, method=MLE}
+omega_k34 = {value=0.414482301143719, method=MLE}
+omega_k43 = {value=0.101974346541247, method=MLE}
+omega_log10beta = {value=0.0332966910433138, method=MLE}
+omega_log10p = {value=0.0366704052224554, method=MLE}
+
+<MONOLIX>
+
+[TASKS]
+populationParameters()
+individualParameters(method = {conditionalMean, conditionalMode })
+fim(method = StochasticApproximation)
+logLikelihood(method = ImportanceSampling)
+
+[PLOTS]
+run = true
+plots = {indfits = {selected = true}, parameterdistribution = {selected = true}, obspred = {selected = true}, covariancemodeldiagnosis = {selected = true}, covariatemodeldiagnosis = {selected = true}, vpc = {selected = true}, npc = {selected = true}, residualsscatter = {selected = true}, residualsdistribution = {selected = true}, randomeffects = {selected = true}, saemresults = {selected = true}}
+
+[SETTINGS]
+GLOBAL:
+exportpath = '../../'
+
+POPULATION:
+smoothingiterations = 500
+
